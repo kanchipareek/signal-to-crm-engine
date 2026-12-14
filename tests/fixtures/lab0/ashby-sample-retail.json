@@ -1,0 +1,10 @@
+{"jobs": [
+ {"id": "r-1", "title": "ERP Program Manager - Oracle Fusion", "isListed": true, "jobUrl": "https://example.com/r-1",
+  "descriptionPlain": "You will own our Oracle Fusion rollout across Finance, Procurement and HR. Coordinate with system integrators (SI) and business teams. Lead hypercare after go-live."},
+ {"id": "r-2", "title": "E-Invoicing Lead", "isListed": true, "jobUrl": "https://example.com/r-2",
+  "descriptionPlain": "Get our UAE e-invoicing live on Oracle Fusion Financials before the deadline. Work with our ASP on PINT AE formats. Immediate joiners preferred."},
+ {"id": "r-3", "title": "Store Manager", "isListed": true, "jobUrl": "https://example.com/r-3",
+  "descriptionPlain": "Run a flagship store in Dubai Mall."},
+ {"id": "r-4", "title": "Oracle Fusion Lead", "isListed": false, "jobUrl": "https://example.com/r-4",
+  "descriptionPlain": "Manage our implementation partner. This one is unlisted, so it should be skipped."}
+]}

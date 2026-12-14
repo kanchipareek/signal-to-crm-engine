@@ -1,0 +1,12 @@
+{"jobs": [
+ {"id": 101, "title": "Oracle Fusion Financials Functional Consultant", "absolute_url": "https://example.com/jobs/101",
+  "content": "&lt;p&gt;We are growing our Oracle practice in Riyadh.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Lead GL, AP and AR configuration on Oracle Fusion Financials projects.&lt;/li&gt;&lt;li&gt;Run CRP and UAT sessions with the client.&lt;/li&gt;&lt;/ul&gt;"},
+ {"id": 102, "title": "Oracle HCM Cloud Technical Consultant", "absolute_url": "https://example.com/jobs/102",
+  "content": "&lt;p&gt;Build integrations and reports for Oracle HCM Cloud implementations across the GCC.&lt;/p&gt;"},
+ {"id": 103, "title": "Solution Architect - Oracle Fusion SCM", "absolute_url": "https://example.com/jobs/103",
+  "content": "&lt;p&gt;Design end to end Oracle Fusion SCM solutions for new client programs.&lt;/p&gt;"},
+ {"id": 104, "title": "Senior Recruiter", "absolute_url": "https://example.com/jobs/104",
+  "content": "&lt;p&gt;Hire Oracle Fusion consultants for our delivery teams.&lt;/p&gt;"},
+ {"id": 105, "title": "Marketing Manager", "absolute_url": "https://example.com/jobs/105",
+  "content": "&lt;p&gt;Run events and campaigns.&lt;/p&gt;"}
+]}

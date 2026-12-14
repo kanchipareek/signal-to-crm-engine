@@ -1,0 +1,5 @@
+name,domain,source,board_token,kind
+# made-up companies for --demo and the tests. not real accounts.
+Sample Oracle Partner,sample-oracle-partner.example,greenhouse,sample-si,si
+Sample Retail Group,sample-retail.example,ashby,sample-retail,client
+Sample Logistics,sample-logistics.example,lever,sample-logistics,

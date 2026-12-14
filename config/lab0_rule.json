@@ -1,0 +1,31 @@
+{
+  "about": "lab0 watch: job-post signals that an oracle implementation is starting, stuck or short of people. phrases are matched as whole words after cleanup, so 'e-invoicing' also matches 'e invoicing'.",
+
+  "platform_terms": [
+    "oracle fusion", "oracle cloud", "oracle erp", "oracle erp cloud", "oracle hcm", "oracle scm",
+    "oracle epm", "oracle financials", "fusion financials", "fusion hcm", "fusion scm", "oracle oic"
+  ],
+
+  "delivery_role_terms": [
+    "implementation consultant", "functional consultant", "technical consultant",
+    "techno functional consultant", "solution architect", "solutions architect",
+    "implementation lead", "implementation manager", "implementation specialist",
+    "functional lead", "technical lead", "delivery manager", "project manager", "consultant"
+  ],
+
+  "not_delivery_title_words": ["recruiter", "talent acquisition", "intern", "sales", "account executive"],
+
+  "client_manages_si_terms": [
+    "system integrator", "system integrators", "systems integrator", "systems integrators",
+    "implementation partner", "implementation partners", "si partner", "si partners",
+    "hypercare", "post go live", "go live support", "stabilization", "stabilisation"
+  ],
+
+  "einvoicing_terms": ["e invoicing", "einvoicing", "e invoice", "electronic invoicing"],
+
+  "einvoicing_detail_terms": ["asp", "peppol", "pint ae", "fta"],
+
+  "urgency_terms": ["immediate", "immediately", "immediate joiner", "asap", "urgent", "join within"],
+
+  "surge_min_roles": 3
+}

@@ -1,0 +1,2 @@
+name,domain,source,board_token,kind
+# add one row per company. source: greenhouse / ashby / lever (workable and careers read titles only). kind: si (consultancy or oracle partner) or client (the company running the project).

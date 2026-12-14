@@ -22,7 +22,7 @@ cd signal-to-crm-engine
 python -m venv .venv
 source .venv/bin/activate          # windows (git bash): source .venv/Scripts/activate
 pip install -r requirements.txt
-python -m pytest tests/ -q         # 225 passed
+python -m pytest tests/ -q         # 249 passed
 ```
 
 ### trying it without project 1
@@ -351,6 +351,42 @@ new databases already have the column.
 
 `deliver.py` only sends signals that haven't gone out yet. if you run it twice in a row, the second run says `delivered 0`.
 
+## lab0 watch (oracle implementation signals)
+
+a second rule that reads job posts for signs an oracle implementation is starting, stuck, or short of people. i built it for one market: gulf oracle partners (systems integrators, "sis") and the companies they implement for. it lives next to the gtm-hire rule and doesn't change it.
+
+the gtm-hire rule only reads titles. these signals live in the job description ("coordinate with the system integrator"), so `src/lab0_fetch.py` asks the same board apis for the body too: greenhouse with `?content=true`, ashby's `descriptionPlain`, lever's description and lists. workable and careers pages only give titles for now, so body-based signals won't fire there.
+
+what it catches (words in `config/lab0_rule.json`, logic in `src/lab0.py`). every signal needs an oracle platform word first (oracle fusion, oracle cloud, oracle hcm...):
+
+- **si_delivery_hire**: an si is hiring an implementation person (functional consultant, solution architect, implementation lead...). recruiters and sales roles don't count.
+- **si_hiring_surge**: that si has 3 or more of those roles open at once. more projects than people.
+- **client_manages_si**: a company that isn't a consultancy is hiring someone to "coordinate with system integrators", manage the "implementation partner", or run "hypercare" after go-live. that means a project is live right now. most hiring signals count the si's hires, this reads the other side.
+- **einvoicing_rush**: an e-invoicing role on oracle. it's high priority if it says immediate or asap. uae e-invoicing for big companies goes live 1 jan 2027, so anyone still hiring for it in december isn't done.
+
+who's an si and who's a client comes from the `kind` column in `config/lab0_boards.csv`, set by hand like the sec ciks. if kind is blank, a client_manages_si match goes to review instead of a hit. each signal comes with the sentence it matched, so you can check it in a few seconds.
+
+```
+python scripts/run_lab0_watch.py --demo        # offline, on made-up sample boards
+python scripts/run_lab0_watch.py               # live, on config/lab0_boards.csv
+python scripts/run_lab0_watch.py --csv leads/lab0.csv
+```
+
+honest status: built and tested on fixtures, not run live yet. `config/lab0_boards.csv` is empty on purpose, i haven't checked which gulf oracle partners have a greenhouse, ashby or lever board. the demo boards are made up. it only prints and saves a csv, it doesn't send anything to hubspot yet.
+
+### next signals (not built)
+
+- **saudi exchange contract filings**: listed saudi it firms have to file new oracle contracts, with the client and the length. lives on saudi exchange announcements, in english on argaam and mubasher.
+- **earnings calls that name implementation as the bottleneck**: a vendor cfo saying "implementation backlog" out loud. free transcripts on nasdaq and motley fool.
+- **new platform partnership or certification**: a new practice to staff. oracle partner directory and press releases.
+- **big si client win**: a big implementation is starting. news and press releases.
+- **new head of delivery or ai at an si**: a new leader looking for quick wins. linkedin job changes.
+- **software company raising and growing services**: the form d signal above plus implementation hires on the same company.
+- **platform release dates**: oracle's quarterly updates mean re-testing work. oracle's release calendar.
+- **oracle roles reposted again and again**: a role they can't fill. the repost check in `run_detector.py` already sees these, it just doesn't alert.
+- **more boards**: workday, taleo, icims and eu greenhouse aren't fetched yet, and a lot of gulf firms use them.
+- **hubspot hand-off**: send lab0 signals through `deliver.py` and n8n like the hire signal.
+
 ## testing
 
 ```
@@ -371,6 +407,7 @@ python -m pytest tests/ -v
   - **rightfit.so** has to surface at least 3 of different.ai, firstwork.com, shamrockus.ai and humynlabs.ai. it surfaces all four, with the right raises ($48m seed, $15m series a, $5m seed, $47m series a). different, firstwork and humyn come with their real engineering, design and product roles. shamrock ai's site can't be found from its name or its raise articles, so its roles can't be read.
   - **unsiloed.ai** has to surface at least 3 of elio.mortgage, trovy.com, tomo.com, aurenity.com and alpine-specialty.com. it surfaces all five. elio, aurenity (great hill investment, amount not disclosed) and alpine specialty come from the news. tomo and trovy come in through a list, the way a real run would only see them, and their real loan processor jobs make them ops-pain fits.
   - every lead in both has signals with a date and a source url, and every person has a source.
+- `tests/test_lab0.py` has 24 cases for the lab0 watch: each signal, recruiters and sales roles left out, a client's own consultant not counted as an si hire, no platform means no signal, the surge needing 3 roles at an si, reading each board's json, and the whole demo run end to end on made-up boards.
 - `tests/test_funding.py` has 27 cases for the funding signal: reading form d, every branch of the rule, the $5m line, the 180-day window, no duplicates, same-day filings and the payload.
 
 `scripts/send_test_signals.py` also runs 7 end-to-end tests against the real n8n workflow and hubspot:
@@ -416,17 +453,19 @@ tests 1 to 6 passed on a free hubspot sandbox on 15 nov 2026. i haven't run test
 config/    match_rule.json (hire rule), funding_rule.json (funding rule),
            boards.csv (job boards, greenhouse or ashby), boards_gtm.csv (12-board demo list),
            sec_issuers.csv (company -> sec cik),
+           lab0_rule.json + lab0_boards.csv (the lab0 watch),
            sellers/ (one profile per seller for the lead finder, plus _template.json)
 src/       fetch.py  match.py  sec.py  funding.py  deliver.py  seller.py  leads.py  news.py  fit.py
-           people.py  evidence.py  llm.py
-scripts/   run_detector.py  run_funding_detector.py  find_leads.py  capture_acceptance.py  find_sec_ciks.py  webhook_server.py
+           people.py  evidence.py  llm.py  lab0.py  lab0_fetch.py
+scripts/   run_detector.py  run_funding_detector.py  run_lab0_watch.py  find_leads.py  capture_acceptance.py  find_sec_ciks.py  webhook_server.py
            show_signals.py  run_sql.py  build_ci_db.py  send_test_signals.py  check_invalid_signal.py
 n8n/       workflow.json (the hubspot hand-off, secrets swapped for placeholders)
 sql/       schema and migrations
 schemas/   signal.schema.json
 tests/     test_match.py  test_ashby.py  test_funding.py  test_leads.py  test_news_fit.py  test_news_rules.py
            test_boards.py  test_people.py  test_evidence.py  test_acceptance.py  test_webhook.py  test_payload.py
-           fixtures/acceptance/ (recorded real data for the acceptance tests)
+           test_lab0.py  fixtures/acceptance/ (recorded real data for the acceptance tests)
+           fixtures/lab0/ (made-up boards for the lab0 watch)
 docs/      signal_rules.md (how repeats are handled), routing_spec.md (the crm routing)
 .github/   workflows/detect.yml (the scheduled run)
 ```

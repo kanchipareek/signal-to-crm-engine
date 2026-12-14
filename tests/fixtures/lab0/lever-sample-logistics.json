@@ -1,0 +1,8 @@
+[
+ {"id": "l-1", "text": "Finance Systems Lead", "hostedUrl": "https://example.com/l-1",
+  "descriptionPlain": "We are moving to Oracle Cloud ERP next year.",
+  "lists": [{"text": "What you'll do", "content": "<li>Be the main contact for our implementation partner</li><li>Own testing and cutover</li>"}],
+  "additionalPlain": ""},
+ {"id": "l-2", "text": "E-Invoicing Analyst", "hostedUrl": "https://example.com/l-2",
+  "descriptionPlain": "Support e-invoicing on SAP S/4HANA.", "lists": [], "additionalPlain": ""}
+]
